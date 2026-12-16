@@ -192,6 +192,16 @@ const WORD_PILLS = {
   minCueSeconds: 0.4,
 };
 
+// RenderWeld 1.0.0 (manifest v0.2) accepts only these caption style keys.
+// Set "captions": { "style": "basic" } in the storyboard to emit only them.
+const BASIC_CAPTION_KEYS = ['background', 'backgroundOpacity', 'color', 'fontFamily', 'fontScale', 'highlightColor', 'outline', 'position', 'weight'];
+
+function captionStyle(sb, theme, g) {
+  const full = { ...WORD_PILLS, highlightColor: theme.tokens.colors.accent, ...(g.captionRegion ? { region: g.captionRegion, position: 'center' } : { position: 'bottom' }) };
+  if (sb.captions?.style !== 'basic') return full;
+  return Object.fromEntries(Object.entries(full).filter(([k]) => BASIC_CAPTION_KEYS.includes(k)));
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const sb = readJson(args.storyboard);
@@ -356,7 +366,7 @@ function main() {
             mode: 'burned',
             language: sb.language ?? 'en',
             highlight: 'word',
-            style: { ...WORD_PILLS, highlightColor: theme.tokens.colors.accent, ...(g.captionRegion ? { region: g.captionRegion, position: 'center' } : { position: 'bottom' }) },
+            style: captionStyle(sb, theme, g),
           }
         : { mode: 'off' },
     };
