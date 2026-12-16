@@ -1,0 +1,17 @@
+# Keys: never commit them
+.env
+.env.*
+!.env.example
+
+# Working files and finished videos stay out of git
+work/
+output/
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.m4a
+
+node_modules/
+.DS_Store

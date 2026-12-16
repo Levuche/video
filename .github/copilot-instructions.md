@@ -1,0 +1,1 @@
+Follow AGENTS.md at the root of this repository. It is the step-by-step procedure for turning a topic into a finished video, with the questions to ask and the points where you must stop and wait for the user's yes. The detail for each step is in skills/<name>/SKILL.md.

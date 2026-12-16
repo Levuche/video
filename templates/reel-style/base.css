@@ -1,0 +1,188 @@
+/*
+ * Reel style for RenderWeld html scenes.
+ *
+ * RenderWeld renders each html scene in a sandbox with scripts blocked, and
+ * moves time by seeking every CSS animation to the frame's time. So all motion
+ * here is CSS @keyframes: no JavaScript, no requestAnimationFrame.
+ *
+ * Variables RenderWeld sets on every scene: --rf-unit (1% of the shorter
+ * side), --rf-safe-top/right/bottom/left (content safe area), and the theme
+ * colours --rf-bg, --rf-text, --rf-muted, --rf-accent, --rf-accent2, --rf-font.
+ *
+ * Variables scripts/build-manifest.mjs sets per scene (on .scene):
+ *   --t0     the scene's start time in the whole video, in seconds, so the
+ *            background keeps moving across cuts instead of restarting
+ *   --dur    the scene's length in seconds
+ *   --cap    the share of the frame height kept free at the bottom for
+ *            captions and platform buttons (0 when captions are off)
+ */
+
+:root {
+  --u: var(--rf-unit);
+  /* ease-out cubic and ease-in-out cubic, as in the original reel engine */
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  /* back overshoot for pops: goes about 10% past the end, then settles */
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--rf-bg);
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+}
+
+/* Two soft orange glows drifting on smooth back-and-forth curves.
+   ease-in-out + alternate traces a sine-like path. The negative delay
+   continues the drift from where the previous scene left it. */
+.glow {
+  position: absolute;
+  width: calc(var(--u) * 95);
+  height: calc(var(--u) * 95);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent) 60%, transparent) 0%, transparent 68%);
+  filter: blur(calc(var(--u) * 5));
+  opacity: 0.5;
+  will-change: transform;
+}
+.glow.a {
+  left: -30%;
+  top: -18%;
+  animation: glow-x-a 7.3s var(--ease-in-out-cubic) infinite alternate, glow-y-a 5.1s var(--ease-in-out-cubic) infinite alternate;
+  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);
+}
+.glow.b {
+  right: -32%;
+  bottom: -12%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent2) 55%, transparent) 0%, transparent 68%);
+  animation: glow-x-b 8.7s var(--ease-in-out-cubic) infinite alternate, glow-y-b 6.3s var(--ease-in-out-cubic) infinite alternate;
+  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);
+}
+/* translate on x and y run as separate animations with different periods,
+   so the two glows never trace the same path twice */
+@keyframes glow-x-a { from { translate: 0 0; } to { translate: calc(var(--u) * 22) 0; } }
+@keyframes glow-y-a { from { margin-top: 0; } to { margin-top: calc(var(--u) * 16); } }
+@keyframes glow-x-b { from { translate: 0 0; } to { translate: calc(var(--u) * -24) 0; } }
+@keyframes glow-y-b { from { margin-bottom: 0; } to { margin-bottom: calc(var(--u) * 18); } }
+
+/* A slowly scrolling dot grid. 60 units is exactly 10 cells, so the loop is seamless. */
+.dots {
+  position: absolute;
+  inset: 0 0 calc(var(--u) * -60) 0;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--rf-text) 16%, transparent) calc(var(--u) * 0.32), transparent calc(var(--u) * 0.42));
+  background-size: calc(var(--u) * 6) calc(var(--u) * 6);
+  animation: dots-scroll 24s linear infinite;
+  animation-delay: calc(var(--t0, 0) * -1s);
+}
+@keyframes dots-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -60)); } }
+
+/* The content box: inside the safe area, and above the caption band when captions are on. */
+.stage {
+  position: absolute;
+  top: var(--rf-safe-top);
+  left: var(--rf-safe-left);
+  right: var(--rf-safe-right);
+  bottom: max(var(--rf-safe-bottom), calc(var(--cap, 0) * 100%));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(var(--u) * 3.5);
+}
+.stage.center { align-items: center; text-align: center; }
+
+/* Whole-video fade: 0.2 s in on the first scene, 0.2 s out on the last.
+   Cuts between scenes are 0.2 s crossfades (transitionIn in the manifest). */
+.scene.first { animation: scene-in 0.2s var(--ease-out-cubic) both; }
+.scene.last { animation: scene-out 0.2s var(--ease-in-out-cubic) both; animation-delay: calc(var(--dur, 3) * 1s - 0.2s); }
+.scene.first.last {
+  animation: scene-in 0.2s var(--ease-out-cubic) both, scene-out 0.2s var(--ease-in-out-cubic) both;
+  animation-delay: 0s, calc(var(--dur, 3) * 1s - 0.2s);
+}
+@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scene-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* show: slide up and fade in. --d is the start time within the scene, in seconds. */
+.show { animation: show 0.5s var(--ease-out-cubic) both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes show {
+  from { opacity: 0; transform: translateY(calc(var(--u) * 4)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* pop: grow from 60% with a back-overshoot bounce */
+.pop { display: inline-block; animation: pop 0.45s var(--ease-back) both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* typeText: one span per character, each switched on at its own time. --cps is seconds per character. */
+.type .ch { opacity: 0; animation: ch-on 1ms linear both; animation-delay: calc(var(--d, 0) * 1s + var(--i) * var(--cps, 0.045s)); }
+@keyframes ch-on { to { opacity: 1; } }
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background: var(--rf-accent);
+  animation: caret 0.9s steps(1, end) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* Type scale in layout units, so text is the same size in every format */
+.kicker {
+  font-size: calc(var(--u) * 4);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rf-bg);
+  background: var(--rf-accent);
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
+}
+.headline {
+  margin: 0;
+  width: 100%;
+  max-height: 70%;
+  font-size: calc(var(--u) * 10);
+  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+.headline .w { margin-right: 0.22em; }
+.headline .hl, .hl { color: var(--rf-accent); }
+.sub {
+  margin: 0;
+  max-width: 100%;
+  font-size: calc(var(--u) * 5);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--rf-muted);
+}
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); }
+.list li { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font-size: calc(var(--u) * 5.6); font-weight: 700; line-height: 1.2; }
+.list .dot { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); border-radius: 50%; background: var(--rf-accent); box-shadow: 0 0 calc(var(--u) * 3) var(--rf-accent); }
+.stat { margin: 0; font-size: calc(var(--u) * 24); line-height: 0.95; font-weight: 900; color: var(--rf-accent); letter-spacing: -0.03em; }
+.button {
+  display: inline-block;
+  font-size: calc(var(--u) * 5.4);
+  font-weight: 800;
+  color: var(--rf-bg);
+  background: var(--rf-accent);
+  padding: 0.55em 1.3em;
+  border-radius: 999px;
+  box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--rf-accent) 70%, transparent);
+}
+.url { font-size: calc(var(--u) * 4.2); font-weight: 600; color: var(--rf-muted); letter-spacing: 0.02em; }
+
+/* Wide frames: a bit smaller headlines, so lines don't run across the whole width */
+@media (min-aspect-ratio: 4/3) {
+  .headline { font-size: calc(var(--u) * 9); max-width: 80%; }
+  .stage.center .headline { max-width: 100%; }
+}

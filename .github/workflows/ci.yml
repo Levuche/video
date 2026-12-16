@@ -1,0 +1,86 @@
+name: CI
+
+# Checks every pull request and every push to dev and main: the skills follow
+# the Agent Skills format, the guides name only skills that exist, the format
+# presets are sane, the example still builds and passes the offline manifest
+# check, and no key, env file or video was committed. No secrets, no network.
+
+on:
+  workflow_dispatch:
+  # Work branches are checked once, by their pull request. A push runs only
+  # on dev and main, after a merge.
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: >-
+    ci-${{ (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')
+    && github.sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Work branches go into dev, and only dev goes into main. Required check on
+  # dev and main.
+  branches:
+    name: Branch rules
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Check the branch names
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$BASE" = "main" ]; then
+            if [ "$HEAD" != "dev" ] || [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
+              echo "::error::Pull requests into main must come from dev. Open this one against dev instead."
+              exit 1
+            fi
+          elif [ "$BASE" = "dev" ]; then
+            if ! printf '%s' "$HEAD" | grep -Eq '^(feature|fix|hotfix|chore|docs|ci|skill|dependabot)/[a-z0-9._/-]+$'; then
+              echo "::error::Name the branch type/short-name, for example skill/thumbnail or fix/caption-band. Types: feature, fix, hotfix, chore, docs, ci, skill."
+              exit 1
+            fi
+          fi
+          echo "$HEAD into $BASE is allowed."
+
+  check:
+    name: Check and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Skills, guides, presets, example, no secrets
+        run: npm run check
+
+      - name: Syntax of the scripts
+        run: for f in scripts/*.mjs; do node --check "$f"; done
+
+      # A skill change shows up in the run summary, so a reviewer sees which
+      # instructions agents will follow after the merge.
+      - name: Skills changed in this pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- AGENTS.md CLAUDE.md GEMINI.md skills .github/copilot-instructions.md || true)
+          {
+            echo "### Agent instructions changed"
+            if [ -n "$changed" ]; then printf -- '- `%s`\n' $changed; else echo "None."; fi
+          } >> "$GITHUB_STEP_SUMMARY"

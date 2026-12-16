@@ -1,0 +1,27 @@
+{
+  "slug": "shorter-meetings",
+  "title": "Three habits that make remote meetings shorter",
+  "goal": "Get viewers to try one habit in their next meeting",
+  "audience": "Remote workers who spend most of the day in calls",
+  "language": "en",
+  "fps": 30,
+  "formats": ["meta-reels", "youtube-shorts", "meta-feed", "youtube"],
+  "style": { "accent": "#ff7a1a", "accent2": "#ffb04a" },
+  "captions": { "mode": "burned" },
+  "scenes": [
+    { "id": "hook", "type": "hook", "kicker": "Work tip", "text": "Your meetings are *too long*", "voice": "Your meetings are too long, and it is not your fault." },
+    { "id": "one", "type": "statement", "kicker": "Habit 1", "text": "Send the *agenda* first", "sub": "No agenda, no meeting", "voice": "First, send the agenda the day before. No agenda, no meeting." },
+    { "id": "two", "type": "typed", "kicker": "Habit 2", "text": "Start with the decision", "voice": "Second, open with the decision you need, not the background." },
+    { "id": "three", "type": "stat", "kicker": "Habit 3", "value": "25", "label": "minutes, *not* 30", "sub": "Leave room to breathe", "voice": "Third, book twenty five minutes instead of thirty." },
+    { "id": "recap", "type": "list", "title": "Try one this week", "items": ["Agenda first", "Decision first", "25 minutes"], "voice": "Pick one and try it this week." },
+    { "id": "cta", "type": "cta", "text": "One *work tip* a week", "button": "Follow", "seconds": 2.5 }
+  ],
+  "audio": {
+    "voice": { "uri": "asset://ast-0000000000000001", "voiceId": "REPLACE_WITH_A_VOICE_ID" },
+    "music": { "uri": "asset://ast-0000000000000002", "volume": 0.5 },
+    "sfx": [
+      { "scene": "hook", "at": 0.05, "uri": "asset://ast-0000000000000003", "volume": 0.7 },
+      { "scene": "cta", "at": 0.5, "uri": "asset://ast-0000000000000004", "volume": 0.8 }
+    ]
+  }
+}
