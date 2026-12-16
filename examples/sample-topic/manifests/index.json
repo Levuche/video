@@ -1,0 +1,51 @@
+{
+  "slug": "shorter-meetings",
+  "seconds": 21.67,
+  "frames": 650,
+  "fps": 30,
+  "projects": [
+    {
+      "group": "tall",
+      "projectId": "shorter-meetings-tall",
+      "file": "tall.json",
+      "renders": [
+        {
+          "variant": null,
+          "size": "1080x1920",
+          "presets": [
+            "meta-reels",
+            "youtube-shorts"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "feed",
+      "projectId": "shorter-meetings-feed",
+      "file": "feed.json",
+      "renders": [
+        {
+          "variant": null,
+          "size": "1080x1350",
+          "presets": [
+            "meta-feed"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "wide",
+      "projectId": "shorter-meetings-wide",
+      "file": "wide.json",
+      "renders": [
+        {
+          "variant": null,
+          "size": "1920x1080",
+          "presets": [
+            "youtube"
+          ]
+        }
+      ]
+    }
+  ]
+}

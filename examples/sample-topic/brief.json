@@ -1,0 +1,15 @@
+{
+  "topic": "Three habits that make remote meetings shorter",
+  "goal": "Get viewers to try one habit in their next meeting and follow the page for more work tips",
+  "audience": "People who work remotely and spend too much of the day in video calls",
+  "language": "en",
+  "formats": ["meta-reels", "youtube-shorts", "meta-feed", "youtube"],
+  "targetSeconds": 25,
+  "voice": "Calm, friendly, mid-pace narrator",
+  "music": "Light, upbeat lo-fi, no vocals",
+  "cta": "Follow for one work tip a week",
+  "approved": {
+    "plan": "sample: no approval needed, nothing is generated",
+    "scriptAndCost": "sample: no approval needed, nothing is generated"
+  }
+}
