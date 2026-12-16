@@ -1,0 +1,15 @@
+# Weekly updates of the GitHub Actions this repo uses, as one pull request
+# into dev. The repo has no npm dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore(ci)
+    groups:
+      actions:
+        patterns: ['*']

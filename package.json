@@ -1,0 +1,12 @@
+{
+  "name": "video",
+  "private": true,
+  "description": "Steps for AI agents to turn a topic into a finished video with RenderWeld and ElevenLabs",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check-repo.mjs",
+    "build:example": "node scripts/build-manifest.mjs examples/sample-topic/storyboard.json --words examples/sample-topic/words.json"
+  }
+}

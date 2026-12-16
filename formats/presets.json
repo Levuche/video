@@ -1,0 +1,125 @@
+{
+  "checked": "2026-12-16",
+  "note": "Safe zones are pixels at the preset size. RenderWeld applies its own conservative app-overlay zone (14% top, 35% bottom, 6% sides) to every tall frame; these numbers are what each platform's UI covers, for checking a draft by eye. Sources are listed per preset.",
+  "groups": {
+    "tall": {
+      "description": "9:16 vertical. Captions sit in a band above the bottom 35%, where platform buttons and ad text cover the picture.",
+      "captionRegion": { "x": 0.08, "y": 0.47, "width": 0.84, "height": 0.15 },
+      "contentBottomReserve": 0.54
+    },
+    "feed": {
+      "description": "4:5 and 1:1 feed posts. Captions at the bottom of the safe area.",
+      "captionRegion": null,
+      "contentBottomReserve": 0.3
+    },
+    "wide": {
+      "description": "16:9 horizontal. Captions at the bottom of the title-safe area.",
+      "captionRegion": null,
+      "contentBottomReserve": 0.22
+    }
+  },
+  "presets": {
+    "youtube": {
+      "label": "YouTube video (horizontal)",
+      "group": "wide", "width": 1920, "height": 1080, "aspect": "16:9", "fps": 30,
+      "orientation": "horizontal",
+      "rwPlatform": "youtube",
+      "seconds": { "recommended": [60, 180], "max": 180, "maxNote": "YouTube allows far longer; 180 s is RenderWeld's default render limit (limits.maxRenderSeconds), which the server owner can raise" },
+      "safe": { "top": 54, "bottom": 54, "left": 96, "right": 96, "source": "Title safe 5% (EBU R 95), as RenderWeld uses" },
+      "file": "MP4, H.264 High, AAC 48 kHz stereo, about 8 Mbps at 1080p30",
+      "sources": ["https://support.google.com/youtube/answer/1722171"]
+    },
+    "youtube-shorts": {
+      "label": "YouTube Shorts",
+      "group": "tall", "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30,
+      "orientation": "vertical",
+      "rwPlatform": "youtube-shorts",
+      "seconds": { "recommended": [15, 60], "max": 180, "maxNote": "Shorts can be up to 3 minutes; Shorts ads should stay under 60 s, since only the first 60 s play in the Shorts feed" },
+      "safe": { "top": 288, "bottom": 672, "left": 48, "right": 192, "source": "Google Ads Shorts safe zone, as reported by StrikeSocial (secondary source)" },
+      "file": "MP4, H.264, AAC 48 kHz",
+      "sources": ["https://support.google.com/youtube/answer/15424877", "https://strikesocial.com/blog/maximize-ad-visibility-and-cut-through-the-noise-with-safe-zone-guides"]
+    },
+    "meta-reels": {
+      "label": "Facebook and Instagram Reels",
+      "group": "tall", "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30,
+      "orientation": "vertical",
+      "rwPlatform": "instagram-reels",
+      "seconds": { "recommended": [15, 30], "max": 90, "maxNote": "Meta allows longer Reels; ads built from organic Reels must stay under 90 s" },
+      "safe": { "top": 269, "bottom": 672, "left": 65, "right": 65, "source": "Meta Ads Guide: keep about 14% top, 35% bottom and 6% each side free of text and logos" },
+      "file": "MP4 or MOV, H.264, fixed frame rate, stereo AAC 128 kbps or more, up to 4 GB. Meta recommends 1440x2560; 1080x1920 is accepted",
+      "sources": ["https://www.facebook.com/business/ads-guide/update/video/facebook-facebook-reels", "https://www.facebook.com/business/ads-guide/update/video/instagram-reels"]
+    },
+    "meta-stories": {
+      "label": "Facebook and Instagram Stories",
+      "group": "tall", "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30,
+      "orientation": "vertical",
+      "rwPlatform": "instagram-stories",
+      "seconds": { "recommended": [6, 15], "max": 60, "maxNote": "Story cards of 16 s or less play in full" },
+      "safe": { "top": 269, "bottom": 672, "left": 65, "right": 65, "source": "Meta Ads Guide: same 14% / 35% / 6% safe zone as Reels" },
+      "file": "MP4 or MOV, H.264, stereo AAC, up to 4 GB",
+      "sources": ["https://www.facebook.com/business/ads-guide/update/video/instagram-story"]
+    },
+    "meta-feed": {
+      "label": "Facebook and Instagram Feed (portrait 4:5)",
+      "group": "feed", "width": 1080, "height": 1350, "aspect": "4:5", "fps": 30,
+      "orientation": "portrait",
+      "rwPlatform": "facebook-feed",
+      "seconds": { "recommended": [15, 30], "max": 180, "maxNote": "Meta allows far longer; 180 s is RenderWeld's default render limit" },
+      "safe": { "top": 68, "bottom": 68, "left": 54, "right": 54, "source": "No app overlay on feed video; title safe 5%" },
+      "file": "MP4 or MOV, H.264, stereo AAC. Meta recommends 1440x1800; 1080x1350 is accepted",
+      "sources": ["https://www.facebook.com/business/ads-guide/update/video"]
+    },
+    "meta-square": {
+      "label": "Square feed post (1:1)",
+      "group": "feed", "width": 1080, "height": 1080, "aspect": "1:1", "fps": 30,
+      "orientation": "square",
+      "rwPlatform": "facebook-feed",
+      "seconds": { "recommended": [15, 30], "max": 180, "maxNote": "1:1 is still accepted by Meta but 4:5 is now recommended for feed" },
+      "safe": { "top": 54, "bottom": 54, "left": 54, "right": 54, "source": "Title safe 5%" },
+      "file": "MP4, H.264, AAC",
+      "sources": ["https://www.facebook.com/business/ads-guide/update/video"]
+    },
+    "tiktok": {
+      "label": "TikTok",
+      "group": "tall", "width": 1080, "height": 1920, "aspect": "9:16", "fps": 30,
+      "orientation": "vertical",
+      "rwPlatform": "tiktok",
+      "seconds": { "recommended": [15, 45], "max": 180, "maxNote": "TikTok allows up to 10 minutes; 180 s is RenderWeld's default render limit" },
+      "safe": { "top": 240, "bottom": 660, "left": 120, "right": 120, "source": "Measured from TikTok's template by manypixels.co (not an official number); keep the lower right button column clear too" },
+      "file": "MP4, H.264, AAC, up to 500 MB",
+      "sources": ["https://ads.tiktok.com/help/article/video-ads-specifications", "https://www.manypixels.co/blog/social-media-design/tiktok-ad-specs"]
+    },
+    "linkedin-feed": {
+      "label": "LinkedIn feed (portrait 4:5)",
+      "group": "feed", "width": 1080, "height": 1350, "aspect": "4:5", "fps": 30,
+      "orientation": "portrait",
+      "rwPlatform": "linkedin",
+      "seconds": { "recommended": [15, 30], "max": 180, "maxNote": "LinkedIn allows up to 30 minutes; 180 s is RenderWeld's default render limit" },
+      "safe": { "top": 68, "bottom": 68, "left": 54, "right": 54, "source": "Title safe 5%" },
+      "file": "MP4, 30 fps, AAC below 64 kHz, 75 KB to 500 MB",
+      "sources": ["https://business.linkedin.com/advertise/ads/sponsored-content/video-ads/specs"]
+    },
+    "x-wide": {
+      "label": "X (horizontal)",
+      "group": "wide", "width": 1920, "height": 1080, "aspect": "16:9", "fps": 30,
+      "orientation": "horizontal",
+      "rwPlatform": "x",
+      "seconds": { "recommended": [6, 15], "max": 140, "maxNote": "X ads run up to 2:20" },
+      "safe": { "top": 54, "bottom": 54, "left": 96, "right": 96, "source": "Title safe 5%" },
+      "file": "MP4 or MOV, H.264 High, AAC-LC, 6 to 10 Mbps at 1080p, up to 1 GB",
+      "sources": ["https://help.x.com/en/business-and-advertising/creative-ad-specifications"]
+    }
+  },
+  "aliases": {
+    "youtuber": "youtube",
+    "shorts": "youtube-shorts",
+    "reels": "meta-reels",
+    "instagram-reels": "meta-reels",
+    "facebook-reels": "meta-reels",
+    "stories": "meta-stories",
+    "feed": "meta-feed",
+    "square": "meta-square",
+    "vertical": "meta-reels",
+    "horizontal": "youtube"
+  }
+}
