@@ -1,0 +1,16 @@
+{
+  "topic": "Levuche Christmas pages: three short ads with Christmas urgency",
+  "goal": "Claim a Levuche page at levuche.com before Christmas",
+  "audience": "Three ads: (1) shops and local businesses before the Christmas rush; (2) people making a Christmas page for someone they love; (3) creators and gift sellers selling last-minute digital gifts",
+  "stories": ["business-rush", "loved-ones", "last-minute-gifts"],
+  "language": "en",
+  "formats": ["meta-reels", "meta-feed"],
+  "targetSeconds": 22,
+  "captions": "none burned in; sidecar SRT/VTT kept for Meta's optional subtitles",
+  "voice": "female, warm and bright, ElevenLabs (premade voice chosen from the voice list)",
+  "music": "Christmas instrumental (bells, light swing or pop), no vocals, ElevenLabs Music",
+  "cta": "Claim your page at levuche.com (button: Get started)",
+  "brand": { "background": "#0B2A20", "accent": "#F7C548", "berry": "#D2283E", "text": "#FFFFFF", "muted": "#C3DCCF", "fonts": ["Sora", "Inter"], "decor": "lights, snow, pines" },
+  "commercial": true,
+  "approved": { "plan": null, "scriptAndCost": null }
+}
