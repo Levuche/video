@@ -136,11 +136,11 @@ const leaveHead = (id, t) => blurOut(`#${id}-head`, t - 0.18);
   const tb = wordAt('buyers', t), tp = wordAt('pay', t);
   html += `<div class="main" id="b4"><div style="position:relative;width:100%;height:100%">
     <div class="card" id="b4card" style="position:absolute;width:auto;left:0;right:150px;top:10px;padding:36px">
-      <div class="cover">PROMPT PACK</div>
+      <div class="cover"${feed ? '' : ' style="height:120px"'}>PROMPT PACK</div>
       <div class="buyrow"><span>50 writing prompts</span><span class="buy" id="b4buy">Buy</span></div></div>
     <div id="b4cur" class="cursor"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#0D0E26" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
     <div id="b4iris"></div>
-    <div class="card" id="b4toast" style="position:absolute;width:auto;left:120px;right:0;top:${feed ? 380 : 300}px;padding:30px;display:flex;gap:26px;align-items:center;border-color:${C.amber}">
+    <div class="card" id="b4toast" style="position:absolute;width:auto;left:120px;right:0;top:${feed ? 380 : 330}px;padding:30px;display:flex;gap:26px;align-items:center;border-color:${C.amber}">
       <span class="ok" id="b4ok">✓</span><div style="flex:1"><div class="tt">Paid. Download ready</div><div class="pb"><i id="b4pb"></i></div></div></div></div></div>`;
   ft('#b4card', { opacity: 0, y: 120, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'expo.out' }, t);
   set('#b4card', { opacity: 0 }, 0);
@@ -196,7 +196,7 @@ const leaveHead = (id, t) => blurOut(`#${id}-head`, t - 0.18);
   head('b6', 'Start today', 'Claim', 'your name.', t);
   const typed = 'yourname';
   html += `<div class="main" id="b6"><div style="width:100%;text-align:center;position:relative">
-    <div class="card" id="b6bar" style="padding:30px 36px;text-align:left;border-color:${C.amber}"><span class="urlbig"><span class="am">${[...typed].map((c, i) => `<span id="b6t${i}">${c}</span>`).join('')}</span><span class="mu">.levuche.page</span></span></div>
+    <div class="card" id="b6bar" style="box-sizing:border-box;padding:30px 36px;text-align:left;border-color:${C.amber}"><span class="urlbig"><span class="am">${[...typed].map((c, i) => `<span id="b6t${i}">${c}</span>`).join('')}</span><span class="mu">.levuche.page</span></span></div>
     <div id="b6btn" class="cta">Get started →</div>
     <div id="b6dom" class="dom">levuche.com</div>
     <div id="b6cur" class="cursor" style="left:62%;top:${feed ? 230 : 200}px"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#0D0E26" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div></div>`;
@@ -286,9 +286,9 @@ h1 .l{display:block} h1 .a{color:${C.amber}} .w{display:inline-block}
 .buyrow{display:flex;justify-content:space-between;align-items:center;margin-top:30px;font:800 38px/1 Inter}
 .buy{background:${C.amber};color:${C.bg};font:900 34px/1 Inter;padding:18px 38px;border-radius:99px}
 .cursor{position:absolute;width:64px;height:64px}
-#b4cur{left:${feed ? 690 : 640}px;top:${feed ? 300 : 290}px}
+#b4cur{left:${feed ? 690 : 640}px;top:${feed ? 300 : 220}px}
 .cursor svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px #0009)}
-#b4iris{position:absolute;left:${feed ? 610 : 560}px;top:${feed ? 250 : 240}px;width:120px;height:120px;border-radius:50%;background:${C.amber}}
+#b4iris{position:absolute;left:${feed ? 610 : 560}px;top:${feed ? 250 : 170}px;width:120px;height:120px;border-radius:50%;background:${C.amber}}
 .ok{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:${C.amber};color:${C.bg};font:900 40px/1 Inter}
 .tt{font:800 38px/1.1 Inter}
 .pb{margin-top:18px;height:14px;border-radius:9px;background:${C.line};overflow:hidden} .pb i{display:block;height:100%;background:${C.amber};transform-origin:left center}
