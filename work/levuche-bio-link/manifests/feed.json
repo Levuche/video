@@ -1,0 +1,469 @@
+{
+  "schemaVersion": "0.2",
+  "projectId": "levuche-bio-link-feed",
+  "title": "Levuche: your link in bio, $9 once",
+  "brief": {
+    "title": "Levuche: your link in bio, $9 once",
+    "goal": "Get creators to claim their name at levuche.com",
+    "audience": "Creators who sell digital products from their social bio",
+    "language": "en",
+    "targetSeconds": 25.87,
+    "platform": "facebook-feed"
+  },
+  "theme": {
+    "base": "midnight",
+    "tokens": {
+      "colors": {
+        "background": "#0D0E26",
+        "surface": "#17171f",
+        "text": "#FFFFFF",
+        "mutedText": "#B9BBDD",
+        "accent": "#FFB627",
+        "accent2": "#FFB627"
+      },
+      "fontFamily": "Sora, Inter, Noto Sans, DejaVu Sans, sans-serif",
+      "headingWeight": 900
+    }
+  },
+  "output": {
+    "width": 1080,
+    "height": 1350,
+    "fps": 30,
+    "format": "mp4"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "durationFrames": 92,
+      "engine": "html",
+      "html": "<div class=\"scene first\" style=\"--t0:0.000;--dur:3.067;--cap:0.3\"><div class=\"glow a\"></div><div class=\"glow b\"></div><div class=\"dots\"></div><div class=\"stage\"><h1 class=\"headline\" data-rf-fit><span class=\"w pop\" style=\"--d:0.10\">Still</span> <span class=\"w pop\" style=\"--d:0.22\">paying</span> <span class=\"w pop\" style=\"--d:0.34\"><span class=\"hl\">monthly</span></span> <span class=\"w pop\" style=\"--d:0.46\">for</span> <span class=\"w pop\" style=\"--d:0.58\">your</span> <span class=\"w pop\" style=\"--d:0.70\">bio</span> <span class=\"w pop\" style=\"--d:0.82\">link?</span></h1></div></div>",
+      "css": "\n:root {\n  --u: var(--rf-unit);\n  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);\n  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);\n  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.scene {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  background: var(--rf-bg);\n  color: var(--rf-text);\n  font-family: var(--rf-font);\n}\n.glow {\n  position: absolute;\n  width: calc(var(--u) * 95);\n  height: calc(var(--u) * 95);\n  border-radius: 50%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent) 60%, transparent) 0%, transparent 68%);\n  filter: blur(calc(var(--u) * 5));\n  opacity: 0.5;\n  will-change: transform;\n}\n.glow.a {\n  left: -30%;\n  top: -18%;\n  animation: glow-x-a 7.3s var(--ease-in-out-cubic) infinite alternate, glow-y-a 5.1s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n.glow.b {\n  right: -32%;\n  bottom: -12%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent2) 55%, transparent) 0%, transparent 68%);\n  animation: glow-x-b 8.7s var(--ease-in-out-cubic) infinite alternate, glow-y-b 6.3s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n@keyframes glow-x-a { from { translate: 0 0; } to { translate: calc(var(--u) * 22) 0; } }\n@keyframes glow-y-a { from { margin-top: 0; } to { margin-top: calc(var(--u) * 16); } }\n@keyframes glow-x-b { from { translate: 0 0; } to { translate: calc(var(--u) * -24) 0; } }\n@keyframes glow-y-b { from { margin-bottom: 0; } to { margin-bottom: calc(var(--u) * 18); } }\n.dots {\n  position: absolute;\n  inset: 0 0 calc(var(--u) * -60) 0;\n  background-image: radial-gradient(circle, color-mix(in srgb, var(--rf-text) 16%, transparent) calc(var(--u) * 0.32), transparent calc(var(--u) * 0.42));\n  background-size: calc(var(--u) * 6) calc(var(--u) * 6);\n  animation: dots-scroll 24s linear infinite;\n  animation-delay: calc(var(--t0, 0) * -1s);\n}\n@keyframes dots-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -60)); } }\n.stage {\n  position: absolute;\n  top: var(--rf-safe-top);\n  left: var(--rf-safe-left);\n  right: var(--rf-safe-right);\n  bottom: max(var(--rf-safe-bottom), calc(var(--cap, 0) * 100%));\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n  gap: calc(var(--u) * 3.5);\n}\n.stage.center { align-items: center; text-align: center; }\n.scene.first { animation: scene-in 0.2s var(--ease-out-cubic) both; }\n.scene.last { animation: scene-out 0.2s var(--ease-in-out-cubic) both; animation-delay: calc(var(--dur, 3) * 1s - 0.2s); }\n.scene.first.last {\n  animation: scene-in 0.2s var(--ease-out-cubic) both, scene-out 0.2s var(--ease-in-out-cubic) both;\n  animation-delay: 0s, calc(var(--dur, 3) * 1s - 0.2s);\n}\n@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes scene-out { from { opacity: 1; } to { opacity: 0; } }\n.show { animation: show 0.5s var(--ease-out-cubic) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes show {\n  from { opacity: 0; transform: translateY(calc(var(--u) * 4)); }\n  to { opacity: 1; transform: none; }\n}\n.pop { display: inline-block; animation: pop 0.45s var(--ease-back) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes pop {\n  from { opacity: 0; transform: scale(0.6); }\n  60% { opacity: 1; }\n  to { opacity: 1; transform: scale(1); }\n}\n.type .ch { opacity: 0; animation: ch-on 1ms linear both; animation-delay: calc(var(--d, 0) * 1s + var(--i) * var(--cps, 0.045s)); }\n@keyframes ch-on { to { opacity: 1; } }\n.caret {\n  display: inline-block;\n  width: 0.08em;\n  height: 0.95em;\n  margin-left: 0.06em;\n  vertical-align: -0.1em;\n  background: var(--rf-accent);\n  animation: caret 0.9s steps(1, end) infinite;\n}\n@keyframes caret { 50% { opacity: 0; } }\n.kicker {\n  font-size: calc(var(--u) * 4);\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.35em 0.8em;\n  border-radius: 999px;\n}\n.headline {\n  margin: 0;\n  width: 100%;\n  max-height: 70%;\n  font-size: calc(var(--u) * 10);\n  line-height: 1.04;\n  font-weight: 900;\n  letter-spacing: -0.02em;\n  overflow-wrap: break-word;\n}\n.headline .w { margin-right: 0.22em; }\n.headline .hl, .hl { color: var(--rf-accent); }\n.sub {\n  margin: 0;\n  max-width: 100%;\n  font-size: calc(var(--u) * 5);\n  line-height: 1.25;\n  font-weight: 600;\n  color: var(--rf-muted);\n}\n.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); }\n.list li { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font-size: calc(var(--u) * 5.6); font-weight: 700; line-height: 1.2; }\n.list .dot { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); border-radius: 50%; background: var(--rf-accent); box-shadow: 0 0 calc(var(--u) * 3) var(--rf-accent); }\n.stat { margin: 0; font-size: calc(var(--u) * 24); line-height: 0.95; font-weight: 900; color: var(--rf-accent); letter-spacing: -0.03em; }\n.button {\n  display: inline-block;\n  font-size: calc(var(--u) * 5.4);\n  font-weight: 800;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.55em 1.3em;\n  border-radius: 999px;\n  box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--rf-accent) 70%, transparent);\n}\n.url { font-size: calc(var(--u) * 4.2); font-weight: 600; color: var(--rf-muted); letter-spacing: 0.02em; }\n@media (min-aspect-ratio: 4/3) {\n  .headline { font-size: calc(var(--u) * 9); max-width: 80%; }\n  .stage.center .headline { max-width: 100%; }\n}\n"
+    },
+    {
+      "id": "one-page",
+      "durationFrames": 120,
+      "engine": "html",
+      "html": "<div class=\"scene\" style=\"--t0:3.067;--dur:4.000;--cap:0.3\"><div class=\"glow a\"></div><div class=\"glow b\"></div><div class=\"dots\"></div><div class=\"stage\"><h1 class=\"headline show\" data-rf-fit style=\"--d:0.1\">One page for <span class=\"hl\">everything</span></h1><p class=\"sub show\" style=\"--d:0.45\">you share and sell</p></div></div>",
+      "css": "\n:root {\n  --u: var(--rf-unit);\n  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);\n  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);\n  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.scene {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  background: var(--rf-bg);\n  color: var(--rf-text);\n  font-family: var(--rf-font);\n}\n.glow {\n  position: absolute;\n  width: calc(var(--u) * 95);\n  height: calc(var(--u) * 95);\n  border-radius: 50%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent) 60%, transparent) 0%, transparent 68%);\n  filter: blur(calc(var(--u) * 5));\n  opacity: 0.5;\n  will-change: transform;\n}\n.glow.a {\n  left: -30%;\n  top: -18%;\n  animation: glow-x-a 7.3s var(--ease-in-out-cubic) infinite alternate, glow-y-a 5.1s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n.glow.b {\n  right: -32%;\n  bottom: -12%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent2) 55%, transparent) 0%, transparent 68%);\n  animation: glow-x-b 8.7s var(--ease-in-out-cubic) infinite alternate, glow-y-b 6.3s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n@keyframes glow-x-a { from { translate: 0 0; } to { translate: calc(var(--u) * 22) 0; } }\n@keyframes glow-y-a { from { margin-top: 0; } to { margin-top: calc(var(--u) * 16); } }\n@keyframes glow-x-b { from { translate: 0 0; } to { translate: calc(var(--u) * -24) 0; } }\n@keyframes glow-y-b { from { margin-bottom: 0; } to { margin-bottom: calc(var(--u) * 18); } }\n.dots {\n  position: absolute;\n  inset: 0 0 calc(var(--u) * -60) 0;\n  background-image: radial-gradient(circle, color-mix(in srgb, var(--rf-text) 16%, transparent) calc(var(--u) * 0.32), transparent calc(var(--u) * 0.42));\n  background-size: calc(var(--u) * 6) calc(var(--u) * 6);\n  animation: dots-scroll 24s linear infinite;\n  animation-delay: calc(var(--t0, 0) * -1s);\n}\n@keyframes dots-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -60)); } }\n.stage {\n  position: absolute;\n  top: var(--rf-safe-top);\n  left: var(--rf-safe-left);\n  right: var(--rf-safe-right);\n  bottom: max(var(--rf-safe-bottom), calc(var(--cap, 0) * 100%));\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n  gap: calc(var(--u) * 3.5);\n}\n.stage.center { align-items: center; text-align: center; }\n.scene.first { animation: scene-in 0.2s var(--ease-out-cubic) both; }\n.scene.last { animation: scene-out 0.2s var(--ease-in-out-cubic) both; animation-delay: calc(var(--dur, 3) * 1s - 0.2s); }\n.scene.first.last {\n  animation: scene-in 0.2s var(--ease-out-cubic) both, scene-out 0.2s var(--ease-in-out-cubic) both;\n  animation-delay: 0s, calc(var(--dur, 3) * 1s - 0.2s);\n}\n@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes scene-out { from { opacity: 1; } to { opacity: 0; } }\n.show { animation: show 0.5s var(--ease-out-cubic) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes show {\n  from { opacity: 0; transform: translateY(calc(var(--u) * 4)); }\n  to { opacity: 1; transform: none; }\n}\n.pop { display: inline-block; animation: pop 0.45s var(--ease-back) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes pop {\n  from { opacity: 0; transform: scale(0.6); }\n  60% { opacity: 1; }\n  to { opacity: 1; transform: scale(1); }\n}\n.type .ch { opacity: 0; animation: ch-on 1ms linear both; animation-delay: calc(var(--d, 0) * 1s + var(--i) * var(--cps, 0.045s)); }\n@keyframes ch-on { to { opacity: 1; } }\n.caret {\n  display: inline-block;\n  width: 0.08em;\n  height: 0.95em;\n  margin-left: 0.06em;\n  vertical-align: -0.1em;\n  background: var(--rf-accent);\n  animation: caret 0.9s steps(1, end) infinite;\n}\n@keyframes caret { 50% { opacity: 0; } }\n.kicker {\n  font-size: calc(var(--u) * 4);\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.35em 0.8em;\n  border-radius: 999px;\n}\n.headline {\n  margin: 0;\n  width: 100%;\n  max-height: 70%;\n  font-size: calc(var(--u) * 10);\n  line-height: 1.04;\n  font-weight: 900;\n  letter-spacing: -0.02em;\n  overflow-wrap: break-word;\n}\n.headline .w { margin-right: 0.22em; }\n.headline .hl, .hl { color: var(--rf-accent); }\n.sub {\n  margin: 0;\n  max-width: 100%;\n  font-size: calc(var(--u) * 5);\n  line-height: 1.25;\n  font-weight: 600;\n  color: var(--rf-muted);\n}\n.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); }\n.list li { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font-size: calc(var(--u) * 5.6); font-weight: 700; line-height: 1.2; }\n.list .dot { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); border-radius: 50%; background: var(--rf-accent); box-shadow: 0 0 calc(var(--u) * 3) var(--rf-accent); }\n.stat { margin: 0; font-size: calc(var(--u) * 24); line-height: 0.95; font-weight: 900; color: var(--rf-accent); letter-spacing: -0.03em; }\n.button {\n  display: inline-block;\n  font-size: calc(var(--u) * 5.4);\n  font-weight: 800;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.55em 1.3em;\n  border-radius: 999px;\n  box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--rf-accent) 70%, transparent);\n}\n.url { font-size: calc(var(--u) * 4.2); font-weight: 600; color: var(--rf-muted); letter-spacing: 0.02em; }\n@media (min-aspect-ratio: 4/3) {\n  .headline { font-size: calc(var(--u) * 9); max-width: 80%; }\n  .stage.center .headline { max-width: 100%; }\n}\n"
+    },
+    {
+      "id": "steps",
+      "durationFrames": 180,
+      "engine": "html",
+      "html": "<div class=\"scene\" style=\"--t0:7.067;--dur:6.000;--cap:0.3\"><div class=\"glow a\"></div><div class=\"glow b\"></div><div class=\"dots\"></div><div class=\"stage\"><h1 class=\"headline show\" data-rf-fit style=\"--d:0.05\">Live in <span class=\"hl\">three</span> steps</h1><ul class=\"list\"><li class=\"show\" style=\"--d:0.45\"><span class=\"dot pop\" style=\"--d:0.45\"></span><span>Claim yourname.levuche.page</span></li><li class=\"show\" style=\"--d:0.80\"><span class=\"dot pop\" style=\"--d:0.80\"></span><span>Drag in sections, your brand</span></li><li class=\"show\" style=\"--d:1.15\"><span class=\"dot pop\" style=\"--d:1.15\"></span><span>Publish, add it to your bio</span></li></ul></div></div>",
+      "css": "\n:root {\n  --u: var(--rf-unit);\n  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);\n  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);\n  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.scene {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  background: var(--rf-bg);\n  color: var(--rf-text);\n  font-family: var(--rf-font);\n}\n.glow {\n  position: absolute;\n  width: calc(var(--u) * 95);\n  height: calc(var(--u) * 95);\n  border-radius: 50%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent) 60%, transparent) 0%, transparent 68%);\n  filter: blur(calc(var(--u) * 5));\n  opacity: 0.5;\n  will-change: transform;\n}\n.glow.a {\n  left: -30%;\n  top: -18%;\n  animation: glow-x-a 7.3s var(--ease-in-out-cubic) infinite alternate, glow-y-a 5.1s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n.glow.b {\n  right: -32%;\n  bottom: -12%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent2) 55%, transparent) 0%, transparent 68%);\n  animation: glow-x-b 8.7s var(--ease-in-out-cubic) infinite alternate, glow-y-b 6.3s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n@keyframes glow-x-a { from { translate: 0 0; } to { translate: calc(var(--u) * 22) 0; } }\n@keyframes glow-y-a { from { margin-top: 0; } to { margin-top: calc(var(--u) * 16); } }\n@keyframes glow-x-b { from { translate: 0 0; } to { translate: calc(var(--u) * -24) 0; } }\n@keyframes glow-y-b { from { margin-bottom: 0; } to { margin-bottom: calc(var(--u) * 18); } }\n.dots {\n  position: absolute;\n  inset: 0 0 calc(var(--u) * -60) 0;\n  background-image: radial-gradient(circle, color-mix(in srgb, var(--rf-text) 16%, transparent) calc(var(--u) * 0.32), transparent calc(var(--u) * 0.42));\n  background-size: calc(var(--u) * 6) calc(var(--u) * 6);\n  animation: dots-scroll 24s linear infinite;\n  animation-delay: calc(var(--t0, 0) * -1s);\n}\n@keyframes dots-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -60)); } }\n.stage {\n  position: absolute;\n  top: var(--rf-safe-top);\n  left: var(--rf-safe-left);\n  right: var(--rf-safe-right);\n  bottom: max(var(--rf-safe-bottom), calc(var(--cap, 0) * 100%));\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n  gap: calc(var(--u) * 3.5);\n}\n.stage.center { align-items: center; text-align: center; }\n.scene.first { animation: scene-in 0.2s var(--ease-out-cubic) both; }\n.scene.last { animation: scene-out 0.2s var(--ease-in-out-cubic) both; animation-delay: calc(var(--dur, 3) * 1s - 0.2s); }\n.scene.first.last {\n  animation: scene-in 0.2s var(--ease-out-cubic) both, scene-out 0.2s var(--ease-in-out-cubic) both;\n  animation-delay: 0s, calc(var(--dur, 3) * 1s - 0.2s);\n}\n@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes scene-out { from { opacity: 1; } to { opacity: 0; } }\n.show { animation: show 0.5s var(--ease-out-cubic) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes show {\n  from { opacity: 0; transform: translateY(calc(var(--u) * 4)); }\n  to { opacity: 1; transform: none; }\n}\n.pop { display: inline-block; animation: pop 0.45s var(--ease-back) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes pop {\n  from { opacity: 0; transform: scale(0.6); }\n  60% { opacity: 1; }\n  to { opacity: 1; transform: scale(1); }\n}\n.type .ch { opacity: 0; animation: ch-on 1ms linear both; animation-delay: calc(var(--d, 0) * 1s + var(--i) * var(--cps, 0.045s)); }\n@keyframes ch-on { to { opacity: 1; } }\n.caret {\n  display: inline-block;\n  width: 0.08em;\n  height: 0.95em;\n  margin-left: 0.06em;\n  vertical-align: -0.1em;\n  background: var(--rf-accent);\n  animation: caret 0.9s steps(1, end) infinite;\n}\n@keyframes caret { 50% { opacity: 0; } }\n.kicker {\n  font-size: calc(var(--u) * 4);\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.35em 0.8em;\n  border-radius: 999px;\n}\n.headline {\n  margin: 0;\n  width: 100%;\n  max-height: 70%;\n  font-size: calc(var(--u) * 10);\n  line-height: 1.04;\n  font-weight: 900;\n  letter-spacing: -0.02em;\n  overflow-wrap: break-word;\n}\n.headline .w { margin-right: 0.22em; }\n.headline .hl, .hl { color: var(--rf-accent); }\n.sub {\n  margin: 0;\n  max-width: 100%;\n  font-size: calc(var(--u) * 5);\n  line-height: 1.25;\n  font-weight: 600;\n  color: var(--rf-muted);\n}\n.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); }\n.list li { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font-size: calc(var(--u) * 5.6); font-weight: 700; line-height: 1.2; }\n.list .dot { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); border-radius: 50%; background: var(--rf-accent); box-shadow: 0 0 calc(var(--u) * 3) var(--rf-accent); }\n.stat { margin: 0; font-size: calc(var(--u) * 24); line-height: 0.95; font-weight: 900; color: var(--rf-accent); letter-spacing: -0.03em; }\n.button {\n  display: inline-block;\n  font-size: calc(var(--u) * 5.4);\n  font-weight: 800;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.55em 1.3em;\n  border-radius: 999px;\n  box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--rf-accent) 70%, transparent);\n}\n.url { font-size: calc(var(--u) * 4.2); font-weight: 600; color: var(--rf-muted); letter-spacing: 0.02em; }\n@media (min-aspect-ratio: 4/3) {\n  .headline { font-size: calc(var(--u) * 9); max-width: 80%; }\n  .stage.center .headline { max-width: 100%; }\n}\n"
+    },
+    {
+      "id": "sell",
+      "durationFrames": 162,
+      "engine": "html",
+      "html": "<div class=\"scene\" style=\"--t0:13.067;--dur:5.400;--cap:0.3\"><div class=\"glow a\"></div><div class=\"glow b\"></div><div class=\"dots\"></div><div class=\"stage\"><h1 class=\"headline type\" data-rf-fit style=\"--d:0.15;--cps:0.045s\"><span class=\"ch\" style=\"--i:0\">S</span><span class=\"ch\" style=\"--i:1\">e</span><span class=\"ch\" style=\"--i:2\">l</span><span class=\"ch\" style=\"--i:3\">l</span> <span class=\"ch\" style=\"--i:5\">p</span><span class=\"ch\" style=\"--i:6\">r</span><span class=\"ch\" style=\"--i:7\">o</span><span class=\"ch\" style=\"--i:8\">m</span><span class=\"ch\" style=\"--i:9\">p</span><span class=\"ch\" style=\"--i:10\">t</span><span class=\"ch\" style=\"--i:11\">s</span><span class=\"ch\" style=\"--i:12\">,</span> <span class=\"ch\" style=\"--i:14\">g</span><span class=\"ch\" style=\"--i:15\">u</span><span class=\"ch\" style=\"--i:16\">i</span><span class=\"ch\" style=\"--i:17\">d</span><span class=\"ch\" style=\"--i:18\">e</span><span class=\"ch\" style=\"--i:19\">s</span><span class=\"ch\" style=\"--i:20\">,</span> <span class=\"ch\" style=\"--i:22\">t</span><span class=\"ch\" style=\"--i:23\">e</span><span class=\"ch\" style=\"--i:24\">m</span><span class=\"ch\" style=\"--i:25\">p</span><span class=\"ch\" style=\"--i:26\">l</span><span class=\"ch\" style=\"--i:27\">a</span><span class=\"ch\" style=\"--i:28\">t</span><span class=\"ch\" style=\"--i:29\">e</span><span class=\"ch\" style=\"--i:30\">s</span><span class=\"caret\"></span></h1></div></div>",
+      "css": "\n:root {\n  --u: var(--rf-unit);\n  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);\n  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);\n  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.scene {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  background: var(--rf-bg);\n  color: var(--rf-text);\n  font-family: var(--rf-font);\n}\n.glow {\n  position: absolute;\n  width: calc(var(--u) * 95);\n  height: calc(var(--u) * 95);\n  border-radius: 50%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent) 60%, transparent) 0%, transparent 68%);\n  filter: blur(calc(var(--u) * 5));\n  opacity: 0.5;\n  will-change: transform;\n}\n.glow.a {\n  left: -30%;\n  top: -18%;\n  animation: glow-x-a 7.3s var(--ease-in-out-cubic) infinite alternate, glow-y-a 5.1s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n.glow.b {\n  right: -32%;\n  bottom: -12%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent2) 55%, transparent) 0%, transparent 68%);\n  animation: glow-x-b 8.7s var(--ease-in-out-cubic) infinite alternate, glow-y-b 6.3s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n@keyframes glow-x-a { from { translate: 0 0; } to { translate: calc(var(--u) * 22) 0; } }\n@keyframes glow-y-a { from { margin-top: 0; } to { margin-top: calc(var(--u) * 16); } }\n@keyframes glow-x-b { from { translate: 0 0; } to { translate: calc(var(--u) * -24) 0; } }\n@keyframes glow-y-b { from { margin-bottom: 0; } to { margin-bottom: calc(var(--u) * 18); } }\n.dots {\n  position: absolute;\n  inset: 0 0 calc(var(--u) * -60) 0;\n  background-image: radial-gradient(circle, color-mix(in srgb, var(--rf-text) 16%, transparent) calc(var(--u) * 0.32), transparent calc(var(--u) * 0.42));\n  background-size: calc(var(--u) * 6) calc(var(--u) * 6);\n  animation: dots-scroll 24s linear infinite;\n  animation-delay: calc(var(--t0, 0) * -1s);\n}\n@keyframes dots-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -60)); } }\n.stage {\n  position: absolute;\n  top: var(--rf-safe-top);\n  left: var(--rf-safe-left);\n  right: var(--rf-safe-right);\n  bottom: max(var(--rf-safe-bottom), calc(var(--cap, 0) * 100%));\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n  gap: calc(var(--u) * 3.5);\n}\n.stage.center { align-items: center; text-align: center; }\n.scene.first { animation: scene-in 0.2s var(--ease-out-cubic) both; }\n.scene.last { animation: scene-out 0.2s var(--ease-in-out-cubic) both; animation-delay: calc(var(--dur, 3) * 1s - 0.2s); }\n.scene.first.last {\n  animation: scene-in 0.2s var(--ease-out-cubic) both, scene-out 0.2s var(--ease-in-out-cubic) both;\n  animation-delay: 0s, calc(var(--dur, 3) * 1s - 0.2s);\n}\n@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes scene-out { from { opacity: 1; } to { opacity: 0; } }\n.show { animation: show 0.5s var(--ease-out-cubic) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes show {\n  from { opacity: 0; transform: translateY(calc(var(--u) * 4)); }\n  to { opacity: 1; transform: none; }\n}\n.pop { display: inline-block; animation: pop 0.45s var(--ease-back) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes pop {\n  from { opacity: 0; transform: scale(0.6); }\n  60% { opacity: 1; }\n  to { opacity: 1; transform: scale(1); }\n}\n.type .ch { opacity: 0; animation: ch-on 1ms linear both; animation-delay: calc(var(--d, 0) * 1s + var(--i) * var(--cps, 0.045s)); }\n@keyframes ch-on { to { opacity: 1; } }\n.caret {\n  display: inline-block;\n  width: 0.08em;\n  height: 0.95em;\n  margin-left: 0.06em;\n  vertical-align: -0.1em;\n  background: var(--rf-accent);\n  animation: caret 0.9s steps(1, end) infinite;\n}\n@keyframes caret { 50% { opacity: 0; } }\n.kicker {\n  font-size: calc(var(--u) * 4);\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.35em 0.8em;\n  border-radius: 999px;\n}\n.headline {\n  margin: 0;\n  width: 100%;\n  max-height: 70%;\n  font-size: calc(var(--u) * 10);\n  line-height: 1.04;\n  font-weight: 900;\n  letter-spacing: -0.02em;\n  overflow-wrap: break-word;\n}\n.headline .w { margin-right: 0.22em; }\n.headline .hl, .hl { color: var(--rf-accent); }\n.sub {\n  margin: 0;\n  max-width: 100%;\n  font-size: calc(var(--u) * 5);\n  line-height: 1.25;\n  font-weight: 600;\n  color: var(--rf-muted);\n}\n.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); }\n.list li { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font-size: calc(var(--u) * 5.6); font-weight: 700; line-height: 1.2; }\n.list .dot { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); border-radius: 50%; background: var(--rf-accent); box-shadow: 0 0 calc(var(--u) * 3) var(--rf-accent); }\n.stat { margin: 0; font-size: calc(var(--u) * 24); line-height: 0.95; font-weight: 900; color: var(--rf-accent); letter-spacing: -0.03em; }\n.button {\n  display: inline-block;\n  font-size: calc(var(--u) * 5.4);\n  font-weight: 800;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.55em 1.3em;\n  border-radius: 999px;\n  box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--rf-accent) 70%, transparent);\n}\n.url { font-size: calc(var(--u) * 4.2); font-weight: 600; color: var(--rf-muted); letter-spacing: 0.02em; }\n@media (min-aspect-ratio: 4/3) {\n  .headline { font-size: calc(var(--u) * 9); max-width: 80%; }\n  .stage.center .headline { max-width: 100%; }\n}\n"
+    },
+    {
+      "id": "price",
+      "durationFrames": 132,
+      "engine": "html",
+      "html": "<div class=\"scene\" style=\"--t0:18.467;--dur:4.400;--cap:0.3\"><div class=\"glow a\"></div><div class=\"glow b\"></div><div class=\"dots\"></div><div class=\"stage center\"><p class=\"stat pop\" style=\"--d:0.1\">$9</p><h1 class=\"headline show\" data-rf-fit style=\"--d:0.45\"><span class=\"hl\">once</span>. No monthly fee.</h1></div></div>",
+      "css": "\n:root {\n  --u: var(--rf-unit);\n  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);\n  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);\n  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.scene {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  background: var(--rf-bg);\n  color: var(--rf-text);\n  font-family: var(--rf-font);\n}\n.glow {\n  position: absolute;\n  width: calc(var(--u) * 95);\n  height: calc(var(--u) * 95);\n  border-radius: 50%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent) 60%, transparent) 0%, transparent 68%);\n  filter: blur(calc(var(--u) * 5));\n  opacity: 0.5;\n  will-change: transform;\n}\n.glow.a {\n  left: -30%;\n  top: -18%;\n  animation: glow-x-a 7.3s var(--ease-in-out-cubic) infinite alternate, glow-y-a 5.1s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n.glow.b {\n  right: -32%;\n  bottom: -12%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent2) 55%, transparent) 0%, transparent 68%);\n  animation: glow-x-b 8.7s var(--ease-in-out-cubic) infinite alternate, glow-y-b 6.3s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n@keyframes glow-x-a { from { translate: 0 0; } to { translate: calc(var(--u) * 22) 0; } }\n@keyframes glow-y-a { from { margin-top: 0; } to { margin-top: calc(var(--u) * 16); } }\n@keyframes glow-x-b { from { translate: 0 0; } to { translate: calc(var(--u) * -24) 0; } }\n@keyframes glow-y-b { from { margin-bottom: 0; } to { margin-bottom: calc(var(--u) * 18); } }\n.dots {\n  position: absolute;\n  inset: 0 0 calc(var(--u) * -60) 0;\n  background-image: radial-gradient(circle, color-mix(in srgb, var(--rf-text) 16%, transparent) calc(var(--u) * 0.32), transparent calc(var(--u) * 0.42));\n  background-size: calc(var(--u) * 6) calc(var(--u) * 6);\n  animation: dots-scroll 24s linear infinite;\n  animation-delay: calc(var(--t0, 0) * -1s);\n}\n@keyframes dots-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -60)); } }\n.stage {\n  position: absolute;\n  top: var(--rf-safe-top);\n  left: var(--rf-safe-left);\n  right: var(--rf-safe-right);\n  bottom: max(var(--rf-safe-bottom), calc(var(--cap, 0) * 100%));\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n  gap: calc(var(--u) * 3.5);\n}\n.stage.center { align-items: center; text-align: center; }\n.scene.first { animation: scene-in 0.2s var(--ease-out-cubic) both; }\n.scene.last { animation: scene-out 0.2s var(--ease-in-out-cubic) both; animation-delay: calc(var(--dur, 3) * 1s - 0.2s); }\n.scene.first.last {\n  animation: scene-in 0.2s var(--ease-out-cubic) both, scene-out 0.2s var(--ease-in-out-cubic) both;\n  animation-delay: 0s, calc(var(--dur, 3) * 1s - 0.2s);\n}\n@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes scene-out { from { opacity: 1; } to { opacity: 0; } }\n.show { animation: show 0.5s var(--ease-out-cubic) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes show {\n  from { opacity: 0; transform: translateY(calc(var(--u) * 4)); }\n  to { opacity: 1; transform: none; }\n}\n.pop { display: inline-block; animation: pop 0.45s var(--ease-back) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes pop {\n  from { opacity: 0; transform: scale(0.6); }\n  60% { opacity: 1; }\n  to { opacity: 1; transform: scale(1); }\n}\n.type .ch { opacity: 0; animation: ch-on 1ms linear both; animation-delay: calc(var(--d, 0) * 1s + var(--i) * var(--cps, 0.045s)); }\n@keyframes ch-on { to { opacity: 1; } }\n.caret {\n  display: inline-block;\n  width: 0.08em;\n  height: 0.95em;\n  margin-left: 0.06em;\n  vertical-align: -0.1em;\n  background: var(--rf-accent);\n  animation: caret 0.9s steps(1, end) infinite;\n}\n@keyframes caret { 50% { opacity: 0; } }\n.kicker {\n  font-size: calc(var(--u) * 4);\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.35em 0.8em;\n  border-radius: 999px;\n}\n.headline {\n  margin: 0;\n  width: 100%;\n  max-height: 70%;\n  font-size: calc(var(--u) * 10);\n  line-height: 1.04;\n  font-weight: 900;\n  letter-spacing: -0.02em;\n  overflow-wrap: break-word;\n}\n.headline .w { margin-right: 0.22em; }\n.headline .hl, .hl { color: var(--rf-accent); }\n.sub {\n  margin: 0;\n  max-width: 100%;\n  font-size: calc(var(--u) * 5);\n  line-height: 1.25;\n  font-weight: 600;\n  color: var(--rf-muted);\n}\n.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); }\n.list li { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font-size: calc(var(--u) * 5.6); font-weight: 700; line-height: 1.2; }\n.list .dot { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); border-radius: 50%; background: var(--rf-accent); box-shadow: 0 0 calc(var(--u) * 3) var(--rf-accent); }\n.stat { margin: 0; font-size: calc(var(--u) * 24); line-height: 0.95; font-weight: 900; color: var(--rf-accent); letter-spacing: -0.03em; }\n.button {\n  display: inline-block;\n  font-size: calc(var(--u) * 5.4);\n  font-weight: 800;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.55em 1.3em;\n  border-radius: 999px;\n  box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--rf-accent) 70%, transparent);\n}\n.url { font-size: calc(var(--u) * 4.2); font-weight: 600; color: var(--rf-muted); letter-spacing: 0.02em; }\n@media (min-aspect-ratio: 4/3) {\n  .headline { font-size: calc(var(--u) * 9); max-width: 80%; }\n  .stage.center .headline { max-width: 100%; }\n}\n"
+    },
+    {
+      "id": "cta",
+      "durationFrames": 90,
+      "engine": "html",
+      "html": "<div class=\"scene last\" style=\"--t0:22.867;--dur:3.000;--cap:0.3\"><div class=\"glow a\"></div><div class=\"glow b\"></div><div class=\"dots\"></div><div class=\"stage center\"><h1 class=\"headline show\" data-rf-fit style=\"--d:0.05\">Claim your <span class=\"hl\">name</span></h1><span class=\"button pop\" style=\"--d:0.5\">Get started</span><span class=\"url show\" style=\"--d:0.8\">levuche.com</span></div></div>",
+      "css": "\n:root {\n  --u: var(--rf-unit);\n  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);\n  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);\n  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.scene {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  background: var(--rf-bg);\n  color: var(--rf-text);\n  font-family: var(--rf-font);\n}\n.glow {\n  position: absolute;\n  width: calc(var(--u) * 95);\n  height: calc(var(--u) * 95);\n  border-radius: 50%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent) 60%, transparent) 0%, transparent 68%);\n  filter: blur(calc(var(--u) * 5));\n  opacity: 0.5;\n  will-change: transform;\n}\n.glow.a {\n  left: -30%;\n  top: -18%;\n  animation: glow-x-a 7.3s var(--ease-in-out-cubic) infinite alternate, glow-y-a 5.1s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n.glow.b {\n  right: -32%;\n  bottom: -12%;\n  background: radial-gradient(circle, color-mix(in srgb, var(--rf-accent2) 55%, transparent) 0%, transparent 68%);\n  animation: glow-x-b 8.7s var(--ease-in-out-cubic) infinite alternate, glow-y-b 6.3s var(--ease-in-out-cubic) infinite alternate;\n  animation-delay: calc(var(--t0, 0) * -1s), calc(var(--t0, 0) * -1s);\n}\n@keyframes glow-x-a { from { translate: 0 0; } to { translate: calc(var(--u) * 22) 0; } }\n@keyframes glow-y-a { from { margin-top: 0; } to { margin-top: calc(var(--u) * 16); } }\n@keyframes glow-x-b { from { translate: 0 0; } to { translate: calc(var(--u) * -24) 0; } }\n@keyframes glow-y-b { from { margin-bottom: 0; } to { margin-bottom: calc(var(--u) * 18); } }\n.dots {\n  position: absolute;\n  inset: 0 0 calc(var(--u) * -60) 0;\n  background-image: radial-gradient(circle, color-mix(in srgb, var(--rf-text) 16%, transparent) calc(var(--u) * 0.32), transparent calc(var(--u) * 0.42));\n  background-size: calc(var(--u) * 6) calc(var(--u) * 6);\n  animation: dots-scroll 24s linear infinite;\n  animation-delay: calc(var(--t0, 0) * -1s);\n}\n@keyframes dots-scroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -60)); } }\n.stage {\n  position: absolute;\n  top: var(--rf-safe-top);\n  left: var(--rf-safe-left);\n  right: var(--rf-safe-right);\n  bottom: max(var(--rf-safe-bottom), calc(var(--cap, 0) * 100%));\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n  gap: calc(var(--u) * 3.5);\n}\n.stage.center { align-items: center; text-align: center; }\n.scene.first { animation: scene-in 0.2s var(--ease-out-cubic) both; }\n.scene.last { animation: scene-out 0.2s var(--ease-in-out-cubic) both; animation-delay: calc(var(--dur, 3) * 1s - 0.2s); }\n.scene.first.last {\n  animation: scene-in 0.2s var(--ease-out-cubic) both, scene-out 0.2s var(--ease-in-out-cubic) both;\n  animation-delay: 0s, calc(var(--dur, 3) * 1s - 0.2s);\n}\n@keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }\n@keyframes scene-out { from { opacity: 1; } to { opacity: 0; } }\n.show { animation: show 0.5s var(--ease-out-cubic) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes show {\n  from { opacity: 0; transform: translateY(calc(var(--u) * 4)); }\n  to { opacity: 1; transform: none; }\n}\n.pop { display: inline-block; animation: pop 0.45s var(--ease-back) both; animation-delay: calc(var(--d, 0) * 1s); }\n@keyframes pop {\n  from { opacity: 0; transform: scale(0.6); }\n  60% { opacity: 1; }\n  to { opacity: 1; transform: scale(1); }\n}\n.type .ch { opacity: 0; animation: ch-on 1ms linear both; animation-delay: calc(var(--d, 0) * 1s + var(--i) * var(--cps, 0.045s)); }\n@keyframes ch-on { to { opacity: 1; } }\n.caret {\n  display: inline-block;\n  width: 0.08em;\n  height: 0.95em;\n  margin-left: 0.06em;\n  vertical-align: -0.1em;\n  background: var(--rf-accent);\n  animation: caret 0.9s steps(1, end) infinite;\n}\n@keyframes caret { 50% { opacity: 0; } }\n.kicker {\n  font-size: calc(var(--u) * 4);\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.35em 0.8em;\n  border-radius: 999px;\n}\n.headline {\n  margin: 0;\n  width: 100%;\n  max-height: 70%;\n  font-size: calc(var(--u) * 10);\n  line-height: 1.04;\n  font-weight: 900;\n  letter-spacing: -0.02em;\n  overflow-wrap: break-word;\n}\n.headline .w { margin-right: 0.22em; }\n.headline .hl, .hl { color: var(--rf-accent); }\n.sub {\n  margin: 0;\n  max-width: 100%;\n  font-size: calc(var(--u) * 5);\n  line-height: 1.25;\n  font-weight: 600;\n  color: var(--rf-muted);\n}\n.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2.6); }\n.list li { display: flex; align-items: center; gap: calc(var(--u) * 2.4); font-size: calc(var(--u) * 5.6); font-weight: 700; line-height: 1.2; }\n.list .dot { flex: none; width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.6); border-radius: 50%; background: var(--rf-accent); box-shadow: 0 0 calc(var(--u) * 3) var(--rf-accent); }\n.stat { margin: 0; font-size: calc(var(--u) * 24); line-height: 0.95; font-weight: 900; color: var(--rf-accent); letter-spacing: -0.03em; }\n.button {\n  display: inline-block;\n  font-size: calc(var(--u) * 5.4);\n  font-weight: 800;\n  color: var(--rf-bg);\n  background: var(--rf-accent);\n  padding: 0.55em 1.3em;\n  border-radius: 999px;\n  box-shadow: 0 0 calc(var(--u) * 6) color-mix(in srgb, var(--rf-accent) 70%, transparent);\n}\n.url { font-size: calc(var(--u) * 4.2); font-weight: 600; color: var(--rf-muted); letter-spacing: 0.02em; }\n@media (min-aspect-ratio: 4/3) {\n  .headline { font-size: calc(var(--u) * 9); max-width: 80%; }\n  .stage.center .headline { max-width: 100%; }\n}\n"
+    }
+  ],
+  "assets": [
+    {
+      "id": "voice",
+      "uri": "asset://ast-f71b4d956ac51e12",
+      "mediaType": "audio",
+      "license": {
+        "name": "ElevenLabs text to speech",
+        "source": "elevenlabs",
+        "redistributable": false
+      }
+    },
+    {
+      "id": "music",
+      "uri": "asset://ast-5b449d29935c33f5",
+      "mediaType": "audio",
+      "license": {
+        "name": "Eleven Music",
+        "source": "elevenlabs",
+        "redistributable": false
+      }
+    }
+  ],
+  "audio": {
+    "loudness": "social",
+    "voice": {
+      "asset": "voice",
+      "provider": "elevenlabs",
+      "startFrame": 0,
+      "words": [
+        {
+          "text": "Still",
+          "start": 0,
+          "end": 0.288
+        },
+        {
+          "text": "paying",
+          "start": 0.32,
+          "end": 0.72
+        },
+        {
+          "text": "every",
+          "start": 0.8,
+          "end": 1.088
+        },
+        {
+          "text": "month",
+          "start": 1.12,
+          "end": 1.44
+        },
+        {
+          "text": "for",
+          "start": 1.52,
+          "end": 1.6
+        },
+        {
+          "text": "your",
+          "start": 1.68,
+          "end": 1.76
+        },
+        {
+          "text": "link",
+          "start": 1.84,
+          "end": 2
+        },
+        {
+          "text": "in",
+          "start": 2.08,
+          "end": 2.16
+        },
+        {
+          "text": "bio?",
+          "start": 2.24,
+          "end": 2.72
+        },
+        {
+          "text": "Levuche",
+          "start": 3.2,
+          "end": 3.68
+        },
+        {
+          "text": "gives",
+          "start": 3.76,
+          "end": 3.92
+        },
+        {
+          "text": "you",
+          "start": 4,
+          "end": 4.16
+        },
+        {
+          "text": "one",
+          "start": 4.24,
+          "end": 4.4
+        },
+        {
+          "text": "page",
+          "start": 4.48,
+          "end": 4.8
+        },
+        {
+          "text": "for",
+          "start": 4.88,
+          "end": 5.12
+        },
+        {
+          "text": "everything",
+          "start": 5.2,
+          "end": 5.6
+        },
+        {
+          "text": "you",
+          "start": 5.68,
+          "end": 5.84
+        },
+        {
+          "text": "share",
+          "start": 6,
+          "end": 6.16
+        },
+        {
+          "text": "and",
+          "start": 6.2,
+          "end": 6.24
+        },
+        {
+          "text": "sell.",
+          "start": 6.4,
+          "end": 6.96
+        },
+        {
+          "text": "Claim",
+          "start": 7.2,
+          "end": 7.44
+        },
+        {
+          "text": "your",
+          "start": 7.52,
+          "end": 7.6
+        },
+        {
+          "text": "name.",
+          "start": 7.68,
+          "end": 8.4
+        },
+        {
+          "text": "Drag",
+          "start": 8.56,
+          "end": 8.72
+        },
+        {
+          "text": "in",
+          "start": 8.8,
+          "end": 8.88
+        },
+        {
+          "text": "sections",
+          "start": 9.12,
+          "end": 9.36
+        },
+        {
+          "text": "in",
+          "start": 9.44,
+          "end": 9.52
+        },
+        {
+          "text": "your",
+          "start": 9.6,
+          "end": 9.76
+        },
+        {
+          "text": "own",
+          "start": 9.84,
+          "end": 10
+        },
+        {
+          "text": "brand.",
+          "start": 10.08,
+          "end": 10.88
+        },
+        {
+          "text": "Publish,",
+          "start": 11.12,
+          "end": 11.52
+        },
+        {
+          "text": "and",
+          "start": 11.6,
+          "end": 11.68
+        },
+        {
+          "text": "put",
+          "start": 11.76,
+          "end": 11.84
+        },
+        {
+          "text": "it",
+          "start": 11.92,
+          "end": 12
+        },
+        {
+          "text": "in",
+          "start": 12.04,
+          "end": 12.08
+        },
+        {
+          "text": "your",
+          "start": 12.16,
+          "end": 12.24
+        },
+        {
+          "text": "bio.",
+          "start": 12.44,
+          "end": 13.12
+        },
+        {
+          "text": "Sell",
+          "start": 13.2,
+          "end": 13.36
+        },
+        {
+          "text": "prompts,",
+          "start": 13.44,
+          "end": 14.08
+        },
+        {
+          "text": "guides",
+          "start": 14.16,
+          "end": 14.56
+        },
+        {
+          "text": "and",
+          "start": 14.64,
+          "end": 14.72
+        },
+        {
+          "text": "templates.",
+          "start": 15.04,
+          "end": 15.76
+        },
+        {
+          "text": "Buyers",
+          "start": 15.84,
+          "end": 16.16
+        },
+        {
+          "text": "get",
+          "start": 16.24,
+          "end": 16.32
+        },
+        {
+          "text": "their",
+          "start": 16.44,
+          "end": 16.56
+        },
+        {
+          "text": "download",
+          "start": 16.8,
+          "end": 17.04
+        },
+        {
+          "text": "the",
+          "start": 17.16,
+          "end": 17.28
+        },
+        {
+          "text": "moment",
+          "start": 17.44,
+          "end": 17.6
+        },
+        {
+          "text": "they",
+          "start": 17.72,
+          "end": 17.84
+        },
+        {
+          "text": "pay.",
+          "start": 18,
+          "end": 18.56
+        },
+        {
+          "text": "And",
+          "start": 18.6,
+          "end": 18.64
+        },
+        {
+          "text": "your",
+          "start": 18.72,
+          "end": 18.8
+        },
+        {
+          "text": "page",
+          "start": 18.88,
+          "end": 19.12
+        },
+        {
+          "text": "is",
+          "start": 19.2,
+          "end": 19.36
+        },
+        {
+          "text": "nine",
+          "start": 19.44,
+          "end": 19.6
+        },
+        {
+          "text": "dollars.",
+          "start": 19.76,
+          "end": 20.72
+        },
+        {
+          "text": "Once.",
+          "start": 20.96,
+          "end": 21.52
+        },
+        {
+          "text": "No",
+          "start": 21.6,
+          "end": 21.68
+        },
+        {
+          "text": "monthly",
+          "start": 21.76,
+          "end": 22.16
+        },
+        {
+          "text": "fee.",
+          "start": 22.28,
+          "end": 22.88
+        },
+        {
+          "text": "Claim",
+          "start": 23,
+          "end": 23.12
+        },
+        {
+          "text": "your",
+          "start": 23.2,
+          "end": 23.36
+        },
+        {
+          "text": "name",
+          "start": 23.52,
+          "end": 23.68
+        },
+        {
+          "text": "at",
+          "start": 23.76,
+          "end": 23.84
+        },
+        {
+          "text": "levuche",
+          "start": 23.96,
+          "end": 24.32
+        },
+        {
+          "text": "dot",
+          "start": 24.4,
+          "end": 24.48
+        },
+        {
+          "text": "com.",
+          "start": 24.64,
+          "end": 25.28
+        }
+      ],
+      "voiceId": "XrExE9yKIg1WjnnlVkGX"
+    },
+    "music": {
+      "asset": "music",
+      "volume": 0.5,
+      "fadeInSeconds": 0.25,
+      "fadeOutSeconds": 1,
+      "ducking": {
+        "depthDb": 18
+      }
+    }
+  },
+  "captions": {
+    "mode": "burned",
+    "language": "en",
+    "highlight": "word",
+    "style": {
+      "fontScale": 0.055,
+      "weight": 800,
+      "color": "#ffffff",
+      "background": "#000000",
+      "backgroundOpacity": 0.55,
+      "highlightColor": "#FFB627",
+      "position": "bottom"
+    }
+  }
+}

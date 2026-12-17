@@ -1,0 +1,36 @@
+{
+  "slug": "levuche-bio-link",
+  "seconds": 25.87,
+  "frames": 776,
+  "fps": 30,
+  "projects": [
+    {
+      "group": "tall",
+      "projectId": "levuche-bio-link-tall",
+      "file": "tall.json",
+      "renders": [
+        {
+          "variant": null,
+          "size": "1080x1920",
+          "presets": [
+            "meta-reels"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "feed",
+      "projectId": "levuche-bio-link-feed",
+      "file": "feed.json",
+      "renders": [
+        {
+          "variant": null,
+          "size": "1080x1350",
+          "presets": [
+            "meta-feed"
+          ]
+        }
+      ]
+    }
+  ]
+}

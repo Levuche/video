@@ -1,0 +1,88 @@
+{
+  "slug": "levuche-bio-link",
+  "title": "Levuche: your link in bio, $9 once",
+  "goal": "Get creators to claim their name at levuche.com",
+  "audience": "Creators who sell digital products from their social bio",
+  "language": "en",
+  "fps": 30,
+  "formats": [
+    "meta-reels",
+    "meta-feed"
+  ],
+  "transitions": "cut",
+  "style": {
+    "accent": "#FFB627",
+    "accent2": "#FFB627",
+    "background": "#0D0E26",
+    "text": "#FFFFFF",
+    "mutedText": "#B9BBDD",
+    "fontFamily": "Sora, Inter, Noto Sans, DejaVu Sans, sans-serif"
+  },
+  "captions": {
+    "mode": "burned",
+    "style": "basic"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "text": "Still paying *monthly* for your bio link?",
+      "voice": "Still paying every month for your link in bio?",
+      "seconds": 3
+    },
+    {
+      "id": "one-page",
+      "type": "statement",
+      "text": "One page for *everything*",
+      "sub": "you share and sell",
+      "voice": "Levuche gives you one page for everything you share and sell.",
+      "seconds": 3.5
+    },
+    {
+      "id": "steps",
+      "type": "list",
+      "title": "Live in *three* steps",
+      "items": [
+        "Claim yourname.levuche.page",
+        "Drag in sections, your brand",
+        "Publish, add it to your bio"
+      ],
+      "voice": "Claim your name. Drag in sections in your own brand. Publish, and put it in your bio.",
+      "seconds": 6
+    },
+    {
+      "id": "sell",
+      "type": "typed",
+      "text": "Sell prompts, guides, templates",
+      "voice": "Sell prompts, guides and templates. Buyers get their download the moment they pay.",
+      "seconds": 5
+    },
+    {
+      "id": "price",
+      "type": "stat",
+      "value": "$9",
+      "label": "*once*. No monthly fee.",
+      "voice": "And your page is nine dollars. Once. No monthly fee.",
+      "seconds": 4
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "text": "Claim your *name*",
+      "button": "Get started",
+      "url": "levuche.com",
+      "voice": "Claim your name at levuche dot com.",
+      "seconds": 3
+    }
+  ],
+  "audio": {
+    "voice": {
+      "uri": "asset://ast-f71b4d956ac51e12",
+      "voiceId": "XrExE9yKIg1WjnnlVkGX"
+    },
+    "music": {
+      "uri": "asset://ast-5b449d29935c33f5",
+      "volume": 0.5
+    }
+  }
+}

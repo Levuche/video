@@ -1,0 +1,14 @@
+{
+  "topic": "Levuche link in bio, $9 once",
+  "goal": "Claim a name at levuche.com",
+  "audience": "Creators selling digital products from their bio",
+  "language": "en",
+  "formats": ["meta-reels", "meta-feed"],
+  "targetSeconds": 25,
+  "voice": "warm, upbeat, mid pace (ElevenLabs premade Matilda)",
+  "music": "27 s upbeat electronic pop, about 110 bpm, no vocals",
+  "cta": "Claim your name at levuche.com (button: Get started)",
+  "brand": { "background": "#0D0E26", "accent": "#FFB627", "text": "#FFFFFF", "muted": "#B9BBDD", "fonts": ["Sora", "Inter"] },
+  "commercial": true,
+  "approved": { "plan": "user, via ready storyboard 2026-12-16", "scriptAndCost": "user: continue from AGENTS.md Step 5, one take" }
+}
