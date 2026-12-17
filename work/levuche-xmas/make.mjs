@@ -12,7 +12,9 @@ const W = 1080, H = feed ? 1350 : 1920, FPS = 30;
 const gsapSrc = readFileSync(opt('gsap'), 'utf8');
 if (/<\/script/i.test(gsapSrc)) throw new Error('gsap contains </script');
 const b64 = f => readFileSync(f).toString('base64');
-const sora = w => b64(join(opt('sora'), `sora-latin-${w}-normal.woff2`));
+// headline face: Sora by default; --head fraunces --head-dir <@fontsource/fraunces/files> swaps the file, keeping the family name so every 'Sora,InterX' rule uses it
+const HEAD = opt('head') || 'sora';
+const sora = w => HEAD === 'fraunces' ? b64(join(opt('head-dir'), `fraunces-latin-${w}-normal.woff2`)) : b64(join(opt('sora'), `sora-latin-${w}-normal.woff2`));
 const inter = w => b64(join(opt('inter'), `inter-latin-${w}-normal.woff2`));
 
 // ---------------- brand ----------------
@@ -451,7 +453,7 @@ ${[700, 900].map(x => `@font-face{font-family:'InterX';font-weight:${x};src:url(
 .head{position:absolute;left:${L.px}px;right:${L.px}px;top:${L.head}px}
 .kicker{font:800 29px/1 InterX;letter-spacing:.18em;text-transform:uppercase;color:${C.gold};display:flex;align-items:center;gap:16px}
 .kicker:before{content:'';width:54px;height:5px;background:${C.gold};border-radius:3px}
-h1{margin:20px 0 0;font-family:Sora,InterX,sans-serif;font-weight:800;font-size:${L.hs}px;line-height:1.02;letter-spacing:-.045em}
+h1{margin:20px 0 0;font-family:Sora,InterX,sans-serif;font-weight:800;font-size:${L.hs}px;line-height:1.02;letter-spacing:${HEAD === 'fraunces' ? '-.03em' : '-.045em'}}
 h1 .l{display:block} h1 .a{color:${C.gold}} .w{display:inline-block}
 .head.dark h1,.head.dark h1 .a,.head.dark .kicker{color:${C.ink}} .head.dark .kicker:before{background:${C.ink}}
 .stage{zoom:${SZ};position:absolute;left:${L.px / SZ}px;right:${L.px / SZ}px;top:${L.stage / SZ}px;height:${L.stageH / SZ}px;display:flex;align-items:center;justify-content:center}

@@ -11,6 +11,7 @@ Three ~24 s ads, each in Meta Reels (1080×1920) and Meta Feed (1080×1350), bui
 2. Stills only (estimated timings, no audio):
    `node make.mjs rush tall out.json --gsap <gsap/dist/gsap.min.js> --sora <sora/files> --inter <inter/files>`
 3. Final: add `--words <words.json> --voice asset://... --music asset://...`. Words come from the ElevenLabs with-timestamps response via `scripts/alignment-to-words.mjs`. The voice is ElevenLabs premade "Jessica" (`cgSgspJ2msm6clMCkdW9`), Eleven Multilingual v2. The music is one 28 s Eleven Music instrumental shared by all three ads.
+   Headline font: Sora 800 is the default. For Fraunces 800 instead, `npm pack @fontsource/fraunces@5.3.2`, unpack it and add `--head fraunces --head-dir <fraunces/files>`. This swaps the headline face (h1 letter-spacing −0.03em) and leaves Inter as it is. Scenes grow by about 4.5 KB, to 228–241 KB.
 4. Create a project, then `validate_project`, `plan_render` and `render_project` with the planId. RenderWeld limits a scene's html + css to 256 KB; these come to about 224–236 KB.
 
 ## Notes
